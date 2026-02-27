@@ -6,19 +6,17 @@
 part of 've_vod_player.dart';
 
 /// 依据[value]显示不同的小部件
-typedef VeVodPlayerBuilder<T> = T Function(
-  BuildContext context,
-  VeVodPlayerController controller,
-  VeVodPlayerValue value,
-);
+typedef VeVodPlayerBuilder<T> =
+    T Function(BuildContext context, VeVodPlayerController controller, VeVodPlayerValue value);
 
 /// 中间的小部件。
-typedef VeVodPlayerActionsBuilder = List<Widget>? Function(
-  BuildContext context,
-  VeVodPlayerController controller,
-  VeVodPlayerValue value,
-  Widget lockButton,
-);
+typedef VeVodPlayerActionsBuilder =
+    List<Widget>? Function(
+      BuildContext context,
+      VeVodPlayerController controller,
+      VeVodPlayerValue value,
+      Widget lockButton,
+    );
 
 /// 视频播放器[VeVodPlayer]配置
 class VeVodPlayerConfig {
@@ -253,9 +251,7 @@ class VeVodPlayerControlsConfig {
     final TextStyle style = TextStyle(
       fontSize: textSize,
       color: foregroundColor,
-      shadows: const <Shadow>[
-        Shadow(color: Colors.black54, offset: Offset(4, 4), blurRadius: 8),
-      ],
+      shadows: const <Shadow>[Shadow(color: Colors.black54, offset: Offset(4, 4), blurRadius: 8)],
     );
     if (textStyle != null) return style.merge(textStyle);
     return style;

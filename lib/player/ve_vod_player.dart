@@ -103,10 +103,7 @@ class _VeVodPlayerState extends State<VeVodPlayer> {
             if (data.$2) controller.toggleFullScreen(isFullScreen: false);
           },
           canPop: !data.$2,
-          child: SizedBox.fromSize(
-            size: data.$1 ?? MediaQuery.sizeOf(context),
-            child: child,
-          ),
+          child: SizedBox.fromSize(size: data.$1 ?? MediaQuery.sizeOf(context), child: child),
         ),
         selector: (_, VeVodPlayerController controller) {
           final bool isFullScreen = controller.value.isFullScreen;

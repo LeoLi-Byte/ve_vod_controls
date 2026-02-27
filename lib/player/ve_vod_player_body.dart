@@ -6,11 +6,7 @@
 part of 've_vod_player.dart';
 
 class VeVodPlayerBody extends StatefulWidget {
-  const VeVodPlayerBody({
-    super.key,
-    required this.controller,
-    required this.child,
-  });
+  const VeVodPlayerBody({super.key, required this.controller, required this.child});
 
   /// {@macro ve.vod.controls.VodPlayerController}
   final VeVodPlayerController controller;
@@ -22,8 +18,7 @@ class VeVodPlayerBody extends StatefulWidget {
   State<VeVodPlayerBody> createState() => _VeVodPlayerBodyState();
 }
 
-class _VeVodPlayerBodyState extends State<VeVodPlayerBody>
-    with WidgetsBindingObserver, RouteAware {
+class _VeVodPlayerBodyState extends State<VeVodPlayerBody> with WidgetsBindingObserver, RouteAware {
   /// 是否自动播放、暂停播放视频
   bool isAutoPlayVideo = false;
 
@@ -55,8 +50,7 @@ class _VeVodPlayerBodyState extends State<VeVodPlayerBody>
     final bool isCurrent = ModalRoute.isCurrentOf(context) ?? false;
     if (isCurrent) {
       Future<void>.delayed(Durations.short4, () {
-        final bool isCurrent =
-            mounted && (ModalRoute.isCurrentOf(context) ?? false);
+        final bool isCurrent = mounted && (ModalRoute.isCurrentOf(context) ?? false);
 
         if (isCurrent && isAutoPlayVideo && !controller.value.isPlaying) {
           controller.play();
@@ -89,12 +83,9 @@ class _VeVodPlayerBodyState extends State<VeVodPlayerBody>
 
     if (state == AppLifecycleState.detached) {
       controller.dispose();
-    } else if (state == AppLifecycleState.inactive ||
-        state == AppLifecycleState.paused) {
+    } else if (state == AppLifecycleState.inactive || state == AppLifecycleState.paused) {
       controller.pause();
-    } else if (state == AppLifecycleState.resumed &&
-        !controller._isPauseByUser &&
-        !isAutoPlayVideo) {
+    } else if (state == AppLifecycleState.resumed && !controller._isPauseByUser && !isAutoPlayVideo) {
       controller._vodPlayer.forceDraw();
       controller.play();
     }
@@ -125,10 +116,7 @@ class _VeVodPlayerBodyState extends State<VeVodPlayerBody>
   Widget get _buildBody {
     return Selector<VeVodPlayerController, bool>(
       builder: (_, bool isFullScreen, _) {
-        return VeVodPlayerSafeArea.insert(
-          useSafe: !isFullScreen,
-          child: widget.child,
-        );
+        return VeVodPlayerSafeArea.insert(useSafe: !isFullScreen, child: widget.child);
       },
       selector: (_, VeVodPlayerController controller) {
         return controller.value.isFullScreen;
@@ -140,11 +128,9 @@ class _VeVodPlayerBodyState extends State<VeVodPlayerBody>
   Widget get _buildControls {
     return Selector<VeVodPlayerController, VeVodPlayerValue>(
       builder: (_, VeVodPlayerValue value, _) {
-        final List<Widget>? overlay =
-            _buildSafeArea(builder: config.onOverlayBuilder, value: value);
+        final List<Widget>? overlay = _buildSafeArea(builder: config.onOverlayBuilder, value: value);
 
-        final List<Widget>? placeholder =
-            _buildSafeArea(builder: config.onPlaceholderBuilder, value: value);
+        final List<Widget>? placeholder = _buildSafeArea(builder: config.onPlaceholderBuilder, value: value);
 
         return Stack(
           fit: StackFit.expand,
@@ -159,10 +145,7 @@ class _VeVodPlayerBodyState extends State<VeVodPlayerBody>
     );
   }
 
-  List<Widget>? _buildSafeArea({
-    required VeVodPlayerBuilder<List<Widget>?>? builder,
-    required VeVodPlayerValue value,
-  }) {
+  List<Widget>? _buildSafeArea({required VeVodPlayerBuilder<List<Widget>?>? builder, required VeVodPlayerValue value}) {
     return builder?.call(context, controller, value)?.map((Widget child) {
       return VeVodPlayerSafeArea(child: Center(child: child));
     }).toList();
@@ -192,10 +175,10 @@ class VeVodPlayerSafeArea extends StatefulWidget {
     this.minimum = EdgeInsets.zero,
     this.maintainBottomViewPadding = false,
     required this.child,
-  })  : left = useSafe,
-        top = useSafe,
-        right = useSafe,
-        bottom = useSafe;
+  }) : left = useSafe,
+       top = useSafe,
+       right = useSafe,
+       bottom = useSafe;
 
   /// Whether to avoid system intrusions on the left.
   final bool left;
@@ -266,13 +249,9 @@ class _VeVodPlayerSafeAreaState extends State<VeVodPlayerSafeArea> {
 
     return SafeArea(
       left: widget.left,
-      top: widget.top &&
-          orientation == Orientation.portrait &&
-          topOffset.dy <= 0,
+      top: widget.top && orientation == Orientation.portrait && topOffset.dy <= 0,
       right: widget.right,
-      bottom: widget.bottom &&
-          orientation == Orientation.portrait &&
-          bottomOffset.dy >= 0,
+      bottom: widget.bottom && orientation == Orientation.portrait && bottomOffset.dy >= 0,
       minimum: widget.minimum,
       maintainBottomViewPadding: widget.maintainBottomViewPadding,
       child: widget.child,
@@ -291,8 +270,7 @@ class _VeVodPlayerSafeAreaState extends State<VeVodPlayerSafeArea> {
       setState(() {
         size = renderBox.size;
         topOffset = renderBox.localToGlobal(Offset.zero);
-        bottomOffset = renderBox.localToGlobal(Offset(0, size.height)) -
-            Offset(0, screenSize.height);
+        bottomOffset = renderBox.localToGlobal(Offset(0, size.height)) - Offset(0, screenSize.height);
       });
     });
   }
@@ -300,16 +278,11 @@ class _VeVodPlayerSafeAreaState extends State<VeVodPlayerSafeArea> {
 
 /// 用于传递[VeVodPlayer]的小部件。
 class VeVodPlayerInherited extends InheritedWidget {
-  const VeVodPlayerInherited({
-    super.key,
-    required this.controller,
-    required super.child,
-  });
+  const VeVodPlayerInherited({super.key, required this.controller, required super.child});
 
   /// 播放控制器
   final VeVodPlayerController controller;
 
   @override
-  bool updateShouldNotify(covariant VeVodPlayerInherited oldWidget) =>
-      controller != oldWidget.controller;
+  bool updateShouldNotify(covariant VeVodPlayerInherited oldWidget) => controller != oldWidget.controller;
 }

@@ -119,10 +119,8 @@ class VeVodPlayerValue extends _VeVodPlayerValue {
       resolution: resolution,
       resolutions: resolutions,
       isDragVertical: isDragVertical ?? _isDragVertical,
-      isDragVerticalWithGesture:
-          isDragVerticalWithGesture ?? _isDragVerticalWithGesture,
-      dragVerticalType:
-          clearDragVerticalType ? null : dragVerticalType ?? _dragVerticalType,
+      isDragVerticalWithGesture: isDragVerticalWithGesture ?? _isDragVerticalWithGesture,
+      dragVerticalType: clearDragVerticalType ? null : dragVerticalType ?? _dragVerticalType,
       dragVerticalValue: dragVerticalValue ?? _dragVerticalValue,
       isDragProgress: isDragProgress,
       dragDuration: dragDuration,
@@ -150,8 +148,7 @@ class _VeVodPlayerValue {
     this.isPlaybackSpeed = false,
     this.isMaxPlaybackSpeed = false,
     this.isMuted = false,
-    this.resolution =
-        TTVideoEngineResolutionType.TTVideoEngineResolutionTypeABRAuto,
+    this.resolution = TTVideoEngineResolutionType.TTVideoEngineResolutionTypeABRAuto,
     this.resolutions = const <TTVideoEngineResolutionType>[],
     bool isDragVertical = false,
     bool isDragVerticalWithGesture = false,
@@ -161,10 +158,10 @@ class _VeVodPlayerValue {
     this.dragDuration = Duration.zero,
     this.error,
     this.isCompleted = false,
-  })  : _isDragVertical = isDragVertical,
-        _isDragVerticalWithGesture = isDragVerticalWithGesture,
-        _dragVerticalType = dragVerticalType,
-        _dragVerticalValue = dragVerticalValue;
+  }) : _isDragVertical = isDragVertical,
+       _isDragVerticalWithGesture = isDragVerticalWithGesture,
+       _dragVerticalType = dragVerticalType,
+       _dragVerticalValue = dragVerticalValue;
 
   /// 总时长
   ///
@@ -261,15 +258,9 @@ class _VeVodPlayerValue {
   /// Device orientation after full screen.
   List<DeviceOrientation> get _orientations {
     if (size.width > size.height) {
-      return <DeviceOrientation>[
-        DeviceOrientation.landscapeLeft,
-        DeviceOrientation.landscapeRight,
-      ];
+      return <DeviceOrientation>[DeviceOrientation.landscapeLeft, DeviceOrientation.landscapeRight];
     } else if (size.width < size.height) {
-      return <DeviceOrientation>[
-        DeviceOrientation.portraitUp,
-        DeviceOrientation.portraitDown,
-      ];
+      return <DeviceOrientation>[DeviceOrientation.portraitUp, DeviceOrientation.portraitDown];
     } else {
       return DeviceOrientation.values;
     }
@@ -308,12 +299,10 @@ class _VeVodPlayerValue {
   bool get _allowControlsTop => !isLock && !isDragProgress;
 
   /// 是否展示控制器 - 中部
-  bool get _allowControlsCenter =>
-      !isCompleted && !isDragProgress && isFullScreen;
+  bool get _allowControlsCenter => !isCompleted && !isDragProgress && isFullScreen;
 
   /// 是否展示控制器 - 底部
-  bool get _allowControlsBottom =>
-      !isLock && !isCompleted && !isExceedsPreviewTime;
+  bool get _allowControlsBottom => !isLock && !isCompleted && !isExceedsPreviewTime;
 
   /// 是否可以执行操作
   bool get _allowPressed => isInitialized && !isLock && !isExceedsPreviewTime;
@@ -322,14 +311,10 @@ class _VeVodPlayerValue {
   bool get _allowLongPress => _allowPressed && isPlaying && !isMaxPlaybackSpeed;
 
   /// 是否可以触发纵向滑动操作
-  bool get _allowVerticalDrag =>
-      _allowPressed &&
-      !isCompleted &&
-      (!_isDragVerticalWithGesture || !_isDragVertical);
+  bool get _allowVerticalDrag => _allowPressed && !isCompleted && (!_isDragVerticalWithGesture || !_isDragVertical);
 
   /// 是否可以触发横向滑动操作
-  bool get _allowHorizontalDrag =>
-      _allowPressed && !isCompleted && !isDragProgress;
+  bool get _allowHorizontalDrag => _allowPressed && !isCompleted && !isDragProgress;
 
   /// 是否可以点击进度条
   bool get _allowTapProgress => _allowPressed && !isBuffering && !isCompleted;
@@ -399,26 +384,21 @@ class _VeVodPlayerValue {
 
   @override
   int get hashCode => Object.hash(
-        size,
-        Object.hash(duration, position, buffered),
-        isReadyToDisplay,
-        isPlaying,
-        isBuffering,
-        isLock,
-        isLooping,
-        isFullScreen,
-        isExceedsPreviewTime,
-        Object.hash(playbackSpeed, isPlaybackSpeed, isMaxPlaybackSpeed),
-        isMuted,
-        Object.hash(resolution, resolutions),
-        Object.hash(
-          _isDragVertical,
-          _isDragVerticalWithGesture,
-          _dragVerticalType,
-          _dragVerticalValue,
-        ),
-        Object.hash(isDragProgress, dragDuration),
-        error,
-        isCompleted,
-      );
+    size,
+    Object.hash(duration, position, buffered),
+    isReadyToDisplay,
+    isPlaying,
+    isBuffering,
+    isLock,
+    isLooping,
+    isFullScreen,
+    isExceedsPreviewTime,
+    Object.hash(playbackSpeed, isPlaybackSpeed, isMaxPlaybackSpeed),
+    isMuted,
+    Object.hash(resolution, resolutions),
+    Object.hash(_isDragVertical, _isDragVerticalWithGesture, _dragVerticalType, _dragVerticalValue),
+    Object.hash(isDragProgress, dragDuration),
+    error,
+    isCompleted,
+  );
 }

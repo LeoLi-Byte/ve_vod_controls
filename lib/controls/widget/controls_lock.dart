@@ -6,12 +6,7 @@
 part of '../ve_vod_player_controls.dart';
 
 class ControlsLock extends StatelessWidget {
-  const ControlsLock({
-    super.key,
-    required this.isLock,
-    this.allowLock = true,
-    this.onLock,
-  });
+  const ControlsLock({super.key, required this.isLock, this.allowLock = true, this.onLock});
 
   /// 是否被锁定
   final bool isLock;

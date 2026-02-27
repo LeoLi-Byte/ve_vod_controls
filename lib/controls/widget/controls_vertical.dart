@@ -6,11 +6,7 @@
 part of '../ve_vod_player_controls.dart';
 
 class ControlsVertical extends StatelessWidget {
-  const ControlsVertical({
-    super.key,
-    required this.value,
-    required this.type,
-  });
+  const ControlsVertical({super.key, required this.value, required this.type});
 
   /// 当前数据
   final double value;

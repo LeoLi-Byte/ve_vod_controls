@@ -6,11 +6,7 @@
 part of 've_vod_player.dart';
 
 class VeVodPlayerControls extends StatefulWidget {
-  const VeVodPlayerControls({
-    super.key,
-    required this.controller,
-    required this.value,
-  });
+  const VeVodPlayerControls({super.key, required this.controller, required this.value});
 
   /// 构造
   static ChangeNotifierProvider<VeVodPlayerControlsController> structure(
@@ -77,10 +73,7 @@ class _VeVodPlayerControlsState extends State<VeVodPlayerControls> {
     Widget child = Column(
       mainAxisAlignment: MainAxisAlignment.spaceBetween,
       children: <Widget>[
-        Visibility(
-          visible: value._allowControlsTop,
-          child: const VeVodPlayerControlsTop(),
-        ),
+        Visibility(visible: value._allowControlsTop, child: const VeVodPlayerControlsTop()),
         Visibility(
           visible: value._allowControlsBottom,
           child: VeVodPlayerControlsBottom(
@@ -209,26 +202,16 @@ class _VeVodPlayerControlsState extends State<VeVodPlayerControls> {
         },
         child: Container(
           padding: const EdgeInsets.all(16),
-          decoration: const BoxDecoration(
-            color: Color.fromRGBO(255, 255, 255, .85),
-            shape: BoxShape.circle,
-          ),
+          decoration: const BoxDecoration(color: Color.fromRGBO(255, 255, 255, .85), shape: BoxShape.circle),
           child: const Icon(Icons.refresh_rounded),
         ),
       );
     }
 
     if (value._hasPlayButton) {
-      child = Icon(
-        Icons.play_arrow_rounded,
-        size: 60,
-        color: config.foregroundColor,
-      );
+      child = Icon(Icons.play_arrow_rounded, size: 60, color: config.foregroundColor);
 
-      child = GestureDetector(
-        onTap: togglePlayPause,
-        child: config.onPauseBuilder ?? child,
-      );
+      child = GestureDetector(onTap: togglePlayPause, child: config.onPauseBuilder ?? child);
     }
 
     return VeVodPlayerSafeArea(child: Center(child: child));
@@ -243,20 +226,13 @@ class _VeVodPlayerControlsState extends State<VeVodPlayerControls> {
       return Container(color: config.toolTipBackgroundColor);
     }
 
-    Widget background({
-      Widget? child,
-      AlignmentGeometry? alignment,
-      EdgeInsetsGeometry? margin,
-    }) {
+    Widget background({Widget? child, AlignmentGeometry? alignment, EdgeInsetsGeometry? margin}) {
       if (child == null) return const SizedBox.shrink();
       return Align(
         alignment: alignment ?? Alignment.center,
         child: Container(
           padding: const EdgeInsets.all(8),
-          decoration: BoxDecoration(
-            color: config.toolTipBackgroundColor,
-            borderRadius: BorderRadius.circular(6),
-          ),
+          decoration: BoxDecoration(color: config.toolTipBackgroundColor, borderRadius: BorderRadius.circular(6)),
           margin: margin,
           child: child,
         ),
@@ -274,17 +250,11 @@ class _VeVodPlayerControlsState extends State<VeVodPlayerControls> {
     }
 
     if (value.isDragProgress) {
-      child = ControlsDuration(
-        duration: value.duration,
-        position: value.dragDuration,
-      );
+      child = ControlsDuration(duration: value.duration, position: value.dragDuration);
     }
 
     if (value._isDragVertical) {
-      child = ControlsVertical(
-        value: value._dragVerticalValue,
-        type: value._dragVerticalType,
-      );
+      child = ControlsVertical(value: value._dragVerticalValue, type: value._dragVerticalType);
     }
 
     if (value.isBuffering) {
@@ -319,10 +289,7 @@ class _VeVodPlayerControlsState extends State<VeVodPlayerControls> {
     }
 
     /// 注销计时器，并开启显示
-    await Future<void>.delayed(
-      Durations.short1,
-      () => toggleVisible(visible: true),
-    );
+    await Future<void>.delayed(Durations.short1, () => toggleVisible(visible: true));
   }
 
   /// 长按开始，触发最大播放速率播放
@@ -410,9 +377,7 @@ class _VeVodPlayerControlsState extends State<VeVodPlayerControls> {
     if (!value.isDragProgress) return;
 
     final double relative = details.delta.dx / totalWidth;
-    controller._setDragDuration(
-      value.dragDuration + value._dragTotalDuration * relative,
-    );
+    controller._setDragDuration(value.dragDuration + value._dragTotalDuration * relative);
   }
 
   /// 滑动，调节播放进度
@@ -454,17 +419,10 @@ class _VeVodPlayerControlsState extends State<VeVodPlayerControls> {
 }
 
 class VeVodPlayerControlsController extends ChangeNotifier {
-  VeVodPlayerControlsController(
-    this.config, {
-    required bool isVisible,
-    required bool needTimer,
-  }) {
+  VeVodPlayerControlsController(this.config, {required bool isVisible, required bool needTimer}) {
     if (config.showAtStartUp || isVisible) {
       final Duration duration = isVisible ? Durations.short4 : Duration.zero;
-      Future<void>.delayed(
-        duration,
-        () => toggleVisible(visible: true, needTimer: needTimer),
-      );
+      Future<void>.delayed(duration, () => toggleVisible(visible: true, needTimer: needTimer));
     }
   }
 

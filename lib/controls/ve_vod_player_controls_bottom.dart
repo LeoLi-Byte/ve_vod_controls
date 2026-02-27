@@ -60,10 +60,7 @@ class VeVodPlayerControlsBottom extends StatelessWidget {
     );
 
     /// 播放进度
-    final Widget duration = ControlsDuration(
-      position: value.position,
-      duration: value.duration,
-    );
+    final Widget duration = ControlsDuration(position: value.position, duration: value.duration);
 
     /// 播放进度条
     final Widget progressBar = ControlsProgress(
@@ -94,16 +91,9 @@ class VeVodPlayerControlsBottom extends StatelessWidget {
 
     if (orientation == Orientation.landscape) {
       /// 播放进度
-      final Widget speedButton = ControlsSpeed(
-        speed: value.playbackSpeed,
-        onChanged: onSpeed,
-        onVisible: onVisible,
-      );
+      final Widget speedButton = ControlsSpeed(speed: value.playbackSpeed, onChanged: onSpeed, onVisible: onVisible);
 
-      child = Padding(
-        padding: const EdgeInsets.symmetric(horizontal: 12),
-        child: child,
-      );
+      child = Padding(padding: const EdgeInsets.symmetric(horizontal: 12), child: child);
 
       child = Column(
         children: <Widget>[
@@ -111,16 +101,10 @@ class VeVodPlayerControlsBottom extends StatelessWidget {
           Row(
             mainAxisAlignment: MainAxisAlignment.spaceBetween,
             children: <Widget>[
+              Row(mainAxisSize: MainAxisSize.min, children: <Widget>[playPause, duration]),
               Row(
                 mainAxisSize: MainAxisSize.min,
-                children: <Widget>[playPause, duration],
-              ),
-              Row(
-                mainAxisSize: MainAxisSize.min,
-                children: <Widget>[
-                  if (value.isFullScreen) speedButton,
-                  fullScreenButton,
-                ],
+                children: <Widget>[if (value.isFullScreen) speedButton, fullScreenButton],
               ),
             ],
           ),

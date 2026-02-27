@@ -6,12 +6,7 @@
 part of '../ve_vod_player_controls.dart';
 
 class ControlsSpeed extends StatelessWidget {
-  const ControlsSpeed({
-    super.key,
-    required this.speed,
-    this.onChanged,
-    this.onVisible,
-  });
+  const ControlsSpeed({super.key, required this.speed, this.onChanged, this.onVisible});
 
   /// 当前播放进度
   final double speed;
@@ -114,21 +109,12 @@ class SpeedsDialog extends StatelessWidget {
 
         Widget child = Text(
           'x$speed',
-          style: config.defaultTextStyle.copyWith(
-            color: isSelected ? Theme.of(context).primaryColor : null,
-          ),
+          style: config.defaultTextStyle.copyWith(color: isSelected ? Theme.of(context).primaryColor : null),
         );
 
-        child = Padding(
-          padding: const EdgeInsets.symmetric(vertical: 16),
-          child: child,
-        );
+        child = Padding(padding: const EdgeInsets.symmetric(vertical: 16), child: child);
 
-        return GestureDetector(
-          onTap: () => onChanged?.call(speed),
-          behavior: HitTestBehavior.opaque,
-          child: child,
-        );
+        return GestureDetector(onTap: () => onChanged?.call(speed), behavior: HitTestBehavior.opaque, child: child);
       }).toList(),
     );
 

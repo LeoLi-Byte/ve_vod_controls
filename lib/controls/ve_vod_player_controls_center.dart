@@ -18,27 +18,17 @@ class VeVodPlayerControlsCenter extends StatelessWidget {
     final VeVodPlayerControlsConfig config = controller.controlsConfig;
 
     ControlsLock lockButton() {
-      return ControlsLock(
-        isLock: value.isLock,
-        allowLock: config.allowLock,
-        onLock: onLock,
-      );
+      return ControlsLock(isLock: value.isLock, allowLock: config.allowLock, onLock: onLock);
     }
 
     Widget actions(VeVodPlayerActionsBuilder? actions) {
-      List<Widget>? list =
-          actions?.call(context, controller, value, lockButton());
+      List<Widget>? list = actions?.call(context, controller, value, lockButton());
       list ??= <Widget>[lockButton()];
 
       final List<Widget> children = list.map((Widget child) {
         return Container(
-          padding: child is IconButton || child is ControlsLock
-              ? null
-              : const EdgeInsets.all(8),
-          decoration: BoxDecoration(
-            color: config.toolTipBackgroundColor,
-            borderRadius: BorderRadius.circular(8),
-          ),
+          padding: child is IconButton || child is ControlsLock ? null : const EdgeInsets.all(8),
+          decoration: BoxDecoration(color: config.toolTipBackgroundColor, borderRadius: BorderRadius.circular(8)),
           child: child,
         );
       }).toList();
@@ -48,10 +38,7 @@ class VeVodPlayerControlsCenter extends StatelessWidget {
 
     Widget child = Row(
       mainAxisAlignment: MainAxisAlignment.spaceBetween,
-      children: <Widget>[
-        actions(config.onCenterLeftActionsBuilder),
-        actions(config.onCenterRightActionsBuilder),
-      ],
+      children: <Widget>[actions(config.onCenterLeftActionsBuilder), actions(config.onCenterRightActionsBuilder)],
     );
 
     child = IconButtonTheme(

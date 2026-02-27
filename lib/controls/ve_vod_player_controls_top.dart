@@ -21,16 +21,15 @@ class VeVodPlayerControlsTop extends StatelessWidget {
     );
 
     /// 是否展示返回按钮
-    final bool hasBackButton = value.isFullScreen ||
-        (config.hasBackButton && (ModalRoute.of(context)?.canPop ?? false));
+    final bool hasBackButton =
+        value.isFullScreen || (config.hasBackButton && (ModalRoute.of(context)?.canPop ?? false));
 
     final List<Widget> children = <Widget>[
       if (hasBackButton) config.backButton ?? leading,
       _buildTitle(context, config, value),
     ];
 
-    final List<Widget>? actions =
-        config.onActionsBuilder?.call(context, controller, value);
+    final List<Widget>? actions = config.onActionsBuilder?.call(context, controller, value);
     if (actions != null && actions.isNotEmpty) children.addAll(actions);
 
     Widget child = IconButtonTheme(
@@ -48,10 +47,7 @@ class VeVodPlayerControlsTop extends StatelessWidget {
     /// 屏幕方向
     final Orientation orientation = MediaQuery.orientationOf(context);
     if (orientation == Orientation.landscape) {
-      child = Padding(
-        padding: const EdgeInsets.symmetric(vertical: 4),
-        child: child,
-      );
+      child = Padding(padding: const EdgeInsets.symmetric(vertical: 4), child: child);
     }
 
     return DecoratedBox(
@@ -67,26 +63,17 @@ class VeVodPlayerControlsTop extends StatelessWidget {
   }
 
   /// 标题
-  Widget _buildTitle(
-    BuildContext context,
-    VeVodPlayerControlsConfig config,
-    VeVodPlayerValue value,
-  ) {
+  Widget _buildTitle(BuildContext context, VeVodPlayerControlsConfig config, VeVodPlayerValue value) {
     final String? title = config.title;
 
     /// 标题不为空
     final bool isNotBlank = title != null && title.isNotEmpty;
 
     /// 是否为横屏
-    final bool isLandscape =
-        MediaQuery.orientationOf(context) == Orientation.landscape;
+    final bool isLandscape = MediaQuery.orientationOf(context) == Orientation.landscape;
 
     if (isNotBlank && isLandscape && !value.isCompleted) {
-      final Text child = Text(
-        title,
-        style: config.titleTextStyle ?? config.defaultTextStyle,
-        maxLines: 1,
-      );
+      final Text child = Text(title, style: config.titleTextStyle ?? config.defaultTextStyle, maxLines: 1);
       return Expanded(child: ControlsMarquee(child: child));
     } else {
       return const Spacer();

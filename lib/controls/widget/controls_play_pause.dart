@@ -6,13 +6,7 @@
 part of '../ve_vod_player_controls.dart';
 
 class ControlsPlayPause extends StatefulWidget {
-  const ControlsPlayPause({
-    super.key,
-    this.decoration,
-    required this.isPlaying,
-    this.duration,
-    this.onPressed,
-  });
+  const ControlsPlayPause({super.key, this.decoration, required this.isPlaying, this.duration, this.onPressed});
 
   /// [ControlsPlayPause] 的装饰
   final Decoration? decoration;
@@ -30,8 +24,7 @@ class ControlsPlayPause extends StatefulWidget {
   State<ControlsPlayPause> createState() => _ControlsPlayPauseState();
 }
 
-class _ControlsPlayPauseState extends State<ControlsPlayPause>
-    with SingleTickerProviderStateMixin {
+class _ControlsPlayPauseState extends State<ControlsPlayPause> with SingleTickerProviderStateMixin {
   late final AnimationController _controller = AnimationController(
     vsync: this,
     value: widget.isPlaying ? 1 : 0,
@@ -63,10 +56,7 @@ class _ControlsPlayPauseState extends State<ControlsPlayPause>
     final Widget child = IconButton(
       onPressed: widget.onPressed,
       enableFeedback: true,
-      icon: AnimatedIcon(
-        icon: AnimatedIcons.play_pause,
-        progress: _controller,
-      ),
+      icon: AnimatedIcon(icon: AnimatedIcons.play_pause, progress: _controller),
     );
 
     if (widget.decoration == null) return child;

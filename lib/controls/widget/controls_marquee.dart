@@ -6,8 +6,7 @@
 part of '../ve_vod_player_controls.dart';
 
 class ControlsMarquee extends StatefulWidget {
-  ControlsMarquee({super.key, required this.child})
-      : assert(child.maxLines == 1, '需保证文本仅一行');
+  ControlsMarquee({super.key, required this.child}) : assert(child.maxLines == 1, '需保证文本仅一行');
 
   /// 子组件
   final Text child;
@@ -24,12 +23,8 @@ class _ControlsMarqueeState extends State<ControlsMarquee> {
   Widget build(BuildContext context) {
     return LayoutBuilder(
       builder: (BuildContext context, BoxConstraints constraints) {
-        final TextPainter painter = getTextPainter(
-          context,
-          text: text.data,
-          style: style,
-          maxLines: text.maxLines,
-        )..layout(maxWidth: constraints.maxWidth);
+        final TextPainter painter = getTextPainter(context, text: text.data, style: style, maxLines: text.maxLines)
+          ..layout(maxWidth: constraints.maxWidth);
 
         Widget child = text;
         if (painter.didExceedMaxLines) {
@@ -48,12 +43,7 @@ class _ControlsMarqueeState extends State<ControlsMarquee> {
   }
 
   /// 获取 [TextPainter]
-  TextPainter getTextPainter(
-    BuildContext? context, {
-    String? text,
-    TextStyle? style,
-    int? maxLines,
-  }) {
+  TextPainter getTextPainter(BuildContext? context, {String? text, TextStyle? style, int? maxLines}) {
     if (context != null) {
       /// 解决渲染与输出不一致的问题
       /// https://github.com/flutter/flutter/issues/141172

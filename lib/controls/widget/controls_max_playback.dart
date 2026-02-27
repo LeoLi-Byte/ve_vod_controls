@@ -12,8 +12,7 @@ class ControlsMaxPlayback extends StatefulWidget {
   State<ControlsMaxPlayback> createState() => _ControlsMaxPlaybackState();
 }
 
-class _ControlsMaxPlaybackState extends State<ControlsMaxPlayback>
-    with TickerProviderStateMixin {
+class _ControlsMaxPlaybackState extends State<ControlsMaxPlayback> with TickerProviderStateMixin {
   late AnimationController controller;
   late Animation<int> _animation;
 
@@ -33,11 +32,9 @@ class _ControlsMaxPlaybackState extends State<ControlsMaxPlayback>
   void initState() {
     super.initState();
 
-    controller =
-        AnimationController(duration: Durations.extralong4, vsync: this);
+    controller = AnimationController(duration: Durations.extralong4, vsync: this);
 
-    _animation = IntTween(begin: 0, end: 5).animate(controller)
-      ..addListener(_listener);
+    _animation = IntTween(begin: 0, end: 5).animate(controller)..addListener(_listener);
 
     /// 启动动画
     controller.repeat();
@@ -60,10 +57,7 @@ class _ControlsMaxPlaybackState extends State<ControlsMaxPlayback>
         _buildIcon(_icon2),
         _buildIcon(_icon3),
         const SizedBox(width: 4),
-        const Text(
-          '倍速播放中',
-          style: TextStyle(color: Colors.white, fontSize: 14),
-        ),
+        const Text('倍速播放中', style: TextStyle(color: Colors.white, fontSize: 14)),
       ],
     );
   }
@@ -73,11 +67,7 @@ class _ControlsMaxPlaybackState extends State<ControlsMaxPlayback>
     return AnimatedOpacity(
       opacity: _opacity[index],
       duration: kAnimationDuration,
-      child: const Icon(
-        CupertinoIcons.play_arrow_solid,
-        size: 14,
-        color: Colors.white,
-      ),
+      child: const Icon(CupertinoIcons.play_arrow_solid, size: 14, color: Colors.white),
     );
   }
 

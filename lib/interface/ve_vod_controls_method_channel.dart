@@ -24,8 +24,7 @@ class MethodChannelVeVodControls extends VeVodControlsPlatform {
       await FlutterTTSDKManager.openAllLog();
 
       /// 插件版本
-      final String? pluginVersion =
-          await FlutterTTSDKManager.getPluginVersion();
+      final String? pluginVersion = await FlutterTTSDKManager.getPluginVersion();
       kLog('VeVod PluginVersion: $pluginVersion');
 
       /// 注册插件日志
@@ -42,10 +41,10 @@ class MethodChannelVeVodControls extends VeVodControlsPlatform {
     /// 设置初始化信息
     final TTSDKConfiguration config =
         TTSDKConfiguration.defaultConfigurationWithAppIDAndLicPath(
-      appID: appId,
-      licenseFilePath: licenseFilePath,
-      channel: appChannel ?? kAppChannel,
-    )
+            appID: appId,
+            licenseFilePath: licenseFilePath,
+            channel: appChannel ?? kAppChannel,
+          )
           ..appName = appName
           ..appVersion = appVersion
           ..vodConfiguration = vodConfig;
@@ -91,8 +90,7 @@ class MethodChannelVeVodControls extends VeVodControlsPlatform {
 
   @override
   Future<String?> getPlatformVersion() async {
-    final String? version =
-        await methodChannel.invokeMethod<String>('getPlatformVersion');
+    final String? version = await methodChannel.invokeMethod<String>('getPlatformVersion');
     return version;
   }
 }
@@ -114,10 +112,7 @@ bool isAndroid = defaultTargetPlatform == TargetPlatform.android;
 bool isIOS = defaultTargetPlatform == TargetPlatform.iOS;
 
 /// 版本号合规验证
-bool isAppVersion(String input) {
-  if (input.isEmpty) return false;
-  return RegExp(r'^\d+(\.\d+){2,}$').hasMatch(input);
-}
+bool isAppVersion(String input) => input.isNotEmpty && RegExp(r'^\d+(\.\d+){2,}$').hasMatch(input);
 
 /// 日志
 void kLog(String message) => debugPrint('VeVodControls $message');

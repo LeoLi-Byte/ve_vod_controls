@@ -6,11 +6,7 @@
 part of '../ve_vod_player_controls.dart';
 
 class ControlsDuration extends StatelessWidget {
-  const ControlsDuration({
-    super.key,
-    required this.duration,
-    required this.position,
-  });
+  const ControlsDuration({super.key, required this.duration, required this.position});
 
   /// 总时长
   final Duration duration;
@@ -39,10 +35,7 @@ class ControlsDuration extends StatelessWidget {
   }
 
   Widget _buildText(Duration duration, {TextStyle? style}) {
-    style = style?.copyWith(
-      fontFamily: 'RobotoMono',
-      fontFeatures: <FontFeature>[const FontFeature.tabularFigures()],
-    );
+    style = style?.copyWith(fontFamily: 'RobotoMono', fontFeatures: <FontFeature>[const FontFeature.tabularFigures()]);
     return Text(formatDuration(duration), style: style);
   }
 
@@ -101,16 +94,12 @@ class _ControlsProgressState extends State<ControlsProgress> {
   Widget build(BuildContext context) {
     return LayoutBuilder(
       builder: (BuildContext context, BoxConstraints constraints) {
-        final double width =
-            constraints.constrainWidth(MediaQuery.sizeOf(context).width);
+        final double width = constraints.constrainWidth(MediaQuery.sizeOf(context).width);
 
         final Widget child = Center(
           child: CustomPaint(
             size: Size(width, 10),
-            painter: ControlsProgressPainter(
-              value: widget.value,
-              colors: widget.colors,
-            ),
+            painter: ControlsProgressPainter(value: widget.value, colors: widget.colors),
           ),
         );
 
@@ -136,12 +125,7 @@ class _ControlsProgressState extends State<ControlsProgress> {
 }
 
 class ControlsProgressPainter extends CustomPainter {
-  ControlsProgressPainter({
-    super.repaint,
-    required this.value,
-    required this.colors,
-    this.isPoints = true,
-  });
+  ControlsProgressPainter({super.repaint, required this.value, required this.colors, this.isPoints = true});
 
   /// 视频相关数据
   final VeVodPlayerValue value;
@@ -171,30 +155,21 @@ class ControlsProgressPainter extends CustomPainter {
     if (!value.isInitialized) return;
 
     /// 缓冲进度
-    final double bufferedPartPercent =
-        value.buffered.inMilliseconds / value.duration.inMilliseconds;
+    final double bufferedPartPercent = value.buffered.inMilliseconds / value.duration.inMilliseconds;
     final double bufferedPart = handleValue(bufferedPartPercent) * size.width;
     canvas.drawRRect(
-      RRect.fromRectAndRadius(
-        Rect.fromPoints(start, Offset(bufferedPart, halfHeight + height)),
-        radius,
-      ),
+      RRect.fromRectAndRadius(Rect.fromPoints(start, Offset(bufferedPart, halfHeight + height)), radius),
       Paint()..color = colors.bufferedColor,
     );
 
     /// 已播放/已调节进度
-    final Duration position =
-        value.isDragProgress || value.dragDuration > Duration.zero
-            ? value.dragDuration
-            : value.position;
-    final double playedPartPercent =
-        position.inMilliseconds / value.duration.inMilliseconds;
+    final Duration position = value.isDragProgress || value.dragDuration > Duration.zero
+        ? value.dragDuration
+        : value.position;
+    final double playedPartPercent = position.inMilliseconds / value.duration.inMilliseconds;
     final double playedPart = handleValue(playedPartPercent) * size.width;
     canvas.drawRRect(
-      RRect.fromRectAndRadius(
-        Rect.fromPoints(start, Offset(playedPart, halfHeight + height)),
-        radius,
-      ),
+      RRect.fromRectAndRadius(Rect.fromPoints(start, Offset(playedPart, halfHeight + height)), radius),
       Paint()..color = colors.playedColor,
     );
 
@@ -207,20 +182,14 @@ class ControlsProgressPainter extends CustomPainter {
         );
       }
 
-      canvas.drawCircle(
-        Offset(playedPart, halfHeight + height / 2),
-        height,
-        Paint()..color = colors.handleColor,
-      );
+      canvas.drawCircle(Offset(playedPart, halfHeight + height / 2), height, Paint()..color = colors.handleColor);
     }
   }
 
   @override
   bool shouldRepaint(covariant CustomPainter oldDelegate) {
     if (oldDelegate is ControlsProgressPainter) {
-      return oldDelegate.value != value ||
-          oldDelegate.colors != colors ||
-          oldDelegate.isPoints != isPoints;
+      return oldDelegate.value != value || oldDelegate.colors != colors || oldDelegate.isPoints != isPoints;
     }
     return false;
   }
