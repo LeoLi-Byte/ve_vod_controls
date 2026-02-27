@@ -3,6 +3,7 @@
 -keep class com.ss.ttvideoengine.** {*;}
 -keep class com.ss.mediakit.** {*;}
 -keep class com.ss.texturerender.** {*;}
+-keep class com.ss.vcbkit.** {*;}
 -keep class com.bytedance.**{*;}
 -keep class com.pandora.ttlicense2.**{*;}
 -keep class com.pandora.common.applog.**{*;}

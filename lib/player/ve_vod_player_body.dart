@@ -106,7 +106,7 @@ class _VeVodPlayerBodyState extends State<VeVodPlayerBody>
   Widget build(BuildContext context) {
     return ChangeNotifierProvider<VeVodPlayerController>.value(
       value: controller,
-      builder: (_, __) => Stack(
+      builder: (_, _) => Stack(
         children: <Widget>[
           InteractiveViewer(
             maxScale: config.maxScale,
@@ -124,7 +124,7 @@ class _VeVodPlayerBodyState extends State<VeVodPlayerBody>
   /// 视频主体
   Widget get _buildBody {
     return Selector<VeVodPlayerController, bool>(
-      builder: (_, bool isFullScreen, __) {
+      builder: (_, bool isFullScreen, _) {
         return VeVodPlayerSafeArea.insert(
           useSafe: !isFullScreen,
           child: widget.child,
@@ -139,7 +139,7 @@ class _VeVodPlayerBodyState extends State<VeVodPlayerBody>
   /// 控制器 + 遮罩层
   Widget get _buildControls {
     return Selector<VeVodPlayerController, VeVodPlayerValue>(
-      builder: (_, VeVodPlayerValue value, __) {
+      builder: (_, VeVodPlayerValue value, _) {
         final List<Widget>? overlay =
             _buildSafeArea(builder: config.onOverlayBuilder, value: value);
 

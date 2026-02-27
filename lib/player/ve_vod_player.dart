@@ -96,7 +96,7 @@ class _VeVodPlayerState extends State<VeVodPlayer> {
   Widget _buildPopScope({required TTVideoPlayerView view}) {
     return ChangeNotifierProvider<VeVodPlayerController>.value(
       value: controller,
-      builder: (_, __) => Selector<VeVodPlayerController, (Size?, bool)>(
+      builder: (_, _) => Selector<VeVodPlayerController, (Size?, bool)>(
         builder: (_, (Size?, bool) data, Widget? child) => PopScope(
           onPopInvokedWithResult: (bool didPop, dynamic result) {
             if (didPop) return;

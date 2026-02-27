@@ -20,13 +20,10 @@ part of 've_vod_player.dart';
 /// https://www.volcengine.com/docs/4/1264702
 /// {@endtemplate}
 class VeVodPlayerController extends ValueNotifier<VeVodPlayerValue> {
-  VeVodPlayerController(
-    this.source, {
-    VeVodPlayerConfig? config,
-    VeVodPlayerControlsConfig? controlsConfig,
-  })  : config = config ?? VeVodPlayerConfig(),
-        controlsConfig = controlsConfig ?? VeVodPlayerControlsConfig(),
-        super(const VeVodPlayerValue.uninitialized());
+  VeVodPlayerController(this.source, {VeVodPlayerConfig? config, VeVodPlayerControlsConfig? controlsConfig})
+    : config = config ?? VeVodPlayerConfig(),
+      controlsConfig = controlsConfig ?? VeVodPlayerControlsConfig(),
+      super(const VeVodPlayerValue.uninitialized());
 
   /// 播放源
   final TTVideoEngineMediaSource source;
@@ -72,14 +69,12 @@ class VeVodPlayerController extends ValueNotifier<VeVodPlayerValue> {
   bool _isPauseByUser = false;
 
   /// 监控全屏的状态变化
-  final StreamController<bool> _fullScreenStream =
-      StreamController<bool>.broadcast();
+  final StreamController<bool> _fullScreenStream = StreamController<bool>.broadcast();
 
   bool _isDisposed = false;
 
-  static VeVodPlayerController of(BuildContext context) => context
-      .dependOnInheritedWidgetOfExactType<VeVodPlayerInherited>()!
-      .controller;
+  static VeVodPlayerController of(BuildContext context) =>
+      context.dependOnInheritedWidgetOfExactType<VeVodPlayerInherited>()!.controller;
 
   /// 执行初始化[VodPlayerFlutter]操作
   Future<void> _initVodPlayer() async {
@@ -187,11 +182,7 @@ class VeVodPlayerController extends ValueNotifier<VeVodPlayerValue> {
   ///
   /// [onCompleted] 设置完成回调
   /// [onRenderCompleted] 设置后，第一帧渲染完成回调
-  Future<void> seekTo(
-    Duration? moment, {
-    ValueChanged<bool>? onCompleted,
-    VoidCallback? onRenderCompleted,
-  }) async {
+  Future<void> seekTo(Duration? moment, {ValueChanged<bool>? onCompleted, VoidCallback? onRenderCompleted}) async {
     if (moment == null || !value.isInitialized) return;
 
     _closePlaybackSpeed();
@@ -205,10 +196,7 @@ class VeVodPlayerController extends ValueNotifier<VeVodPlayerValue> {
         onCompleted?.call(isSeekCompleted);
 
         /// 进度调节完成，如果缓冲成功则清理[value.dragDuration]
-        value = value.copyWith(
-          isBuffering: !isSeekCompleted,
-          dragDuration: isSeekCompleted ? Duration.zero : null,
-        );
+        value = value.copyWith(isBuffering: !isSeekCompleted, dragDuration: isSeekCompleted ? Duration.zero : null);
       },
       seekRenderCompleted: () {
         onRenderCompleted?.call();
@@ -222,11 +210,9 @@ class VeVodPlayerController extends ValueNotifier<VeVodPlayerValue> {
   /// 设置播放请求中的自定义 HTTP Header
   Future<void> _setCustomHeader(Map<String, String>? map) async {
     if (map == null || map.isEmpty) return;
-    final Iterable<Future<void>> futures = map.entries.map(
-      (MapEntry<String, String> entry) {
-        return _vodPlayer.setCustomHeader(entry.key, entry.value);
-      },
-    );
+    final Iterable<Future<void>> futures = map.entries.map((MapEntry<String, String> entry) {
+      return _vodPlayer.setCustomHeader(entry.key, entry.value);
+    });
     await Future.wait(futures);
   }
 
@@ -277,15 +263,12 @@ class VeVodPlayerController extends ValueNotifier<VeVodPlayerValue> {
     }
 
     if (hasTimer) {
-      _playbackSpeedTimer = Timer.periodic(
-        Durations.extralong4 * 2,
-        (Timer timer) {
-          final bool flag = _handlePlaybackSpeedTimer(timer);
-          if (flag) return;
+      _playbackSpeedTimer = Timer.periodic(Durations.extralong4 * 2, (Timer timer) {
+        final bool flag = _handlePlaybackSpeedTimer(timer);
+        if (flag) return;
 
-          _closePlaybackSpeed();
-        },
-      );
+        _closePlaybackSpeed();
+      });
     } else {
       /// 记录默认播放速度
       if (speed == maxPlaybackSpeed) {
@@ -325,14 +308,13 @@ class VeVodPlayerController extends ValueNotifier<VeVodPlayerValue> {
 
   /// 获取当前音量，默认使用左声道
   Future<double> get volume async {
-    final TTVolume? volume = await _vodPlayer.getVolume();
-    return _getNumValue(volume?.left ?? 0);
+    final double? volume = await _vodPlayer.getNormalizedVolume();
+    return _getNumValue(volume ?? 0);
   }
 
   /// 设置播放音量
   Future<void> setVolume(double volume) async {
-    volume = ui.clampDouble(volume, 0, 1);
-    await _vodPlayer.setVolume(volume: TTVolume(left: volume, right: volume));
+    await _vodPlayer.setNormalizedVolume(ui.clampDouble(volume, 0, 1));
   }
 
   /// 系统音量变化监听
@@ -341,8 +323,7 @@ class VeVodPlayerController extends ValueNotifier<VeVodPlayerValue> {
       key: hashCode,
       onData: (double volume) {
         final BuildContext? context = _context;
-        final bool isCurrent =
-            context != null && (ModalRoute.of(context)?.isCurrent ?? false);
+        final bool isCurrent = context != null && (ModalRoute.of(context)?.isCurrent ?? false);
         if (!isCurrent) {
           return;
         }
@@ -356,8 +337,7 @@ class VeVodPlayerController extends ValueNotifier<VeVodPlayerValue> {
         if (value.isMuted) setMuted(false);
 
         if (!value._isDragVerticalWithGesture) {
-          if (value._isDragVertical &&
-              value._dragVerticalType == DragVerticalType.volume) {
+          if (value._isDragVertical && value._dragVerticalType == DragVerticalType.volume) {
             _setDragVerticalValue(volume);
           } else if (!value._isDragVertical) {
             _setDragVertical(
@@ -450,8 +430,8 @@ class VeVodPlayerController extends ValueNotifier<VeVodPlayerValue> {
       isDragProgress: isDragProgress,
       dragDuration: isDragProgress
           ? value.dragDuration == Duration.zero
-              ? value.position
-              : value.dragDuration
+                ? value.position
+                : value.dragDuration
           : null,
     );
   }
@@ -505,9 +485,7 @@ class VeVodPlayerController extends ValueNotifier<VeVodPlayerValue> {
     /// 设置系统 UI 模式
     await SystemChrome.setEnabledSystemUIMode(
       SystemUiMode.manual,
-      overlays: value.isFullScreen
-          ? <SystemUiOverlay>[]
-          : config.systemOverlaysExitFullScreen,
+      overlays: value.isFullScreen ? <SystemUiOverlay>[] : config.systemOverlaysExitFullScreen,
     );
 
     /// 设置设备方向
@@ -572,15 +550,13 @@ class VeVodPlayerController extends ValueNotifier<VeVodPlayerValue> {
 
   /// 获取当前清晰度
   Future<void> _getResolution() async {
-    final TTVideoEngineResolutionType resolution =
-        await _vodPlayer.currentResolution;
+    final TTVideoEngineResolutionType resolution = await _vodPlayer.currentResolution;
     value = value.copyWith(resolution: resolution);
   }
 
   /// 获取清晰度列表
   Future<void> _getResolutions() async {
-    final List<TTVideoEngineResolutionType> resolutions =
-        await _vodPlayer.supportedResolutionTypes;
+    final List<TTVideoEngineResolutionType> resolutions = await _vodPlayer.supportedResolutionTypes;
     value = value.copyWith(resolutions: resolutions);
   }
 
@@ -654,9 +630,7 @@ class VeVodPlayerController extends ValueNotifier<VeVodPlayerValue> {
       }
       ..playbackStateDidChanged = (TTVideoEnginePlaybackState state) {
         /// 播放状态变化
-        value = value.copyWith(
-          isPlaying: state == TTVideoEnginePlaybackState.playing,
-        );
+        value = value.copyWith(isPlaying: state == TTVideoEnginePlaybackState.playing);
 
         if (state == TTVideoEnginePlaybackState.stopped) {
           /// 播放停止
@@ -668,10 +642,7 @@ class VeVodPlayerController extends ValueNotifier<VeVodPlayerValue> {
           /// 播放错误
         }
       }
-      ..loadStateDidChanged = (
-        TTVideoEngineLoadState state,
-        Map<Object?, Object?>? extra,
-      ) {
+      ..loadStateDidChanged = (TTVideoEngineLoadState state, Map<Object?, Object?>? extra) {
         /// 加载状态变化
         if (state == TTVideoEngineLoadState.playable) {
           /// 缓冲结束
@@ -686,10 +657,7 @@ class VeVodPlayerController extends ValueNotifier<VeVodPlayerValue> {
         }
       }
       ..fetchedVideoModel = _getResolutions
-      ..resolutionConfigCompletion = (
-        bool success,
-        TTVideoEngineResolutionType completeResolution,
-      ) {
+      ..resolutionConfigCompletion = (bool success, TTVideoEngineResolutionType completeResolution) {
         /// 切换清晰度成功
         if (success) value = value.copyWith(resolution: completeResolution);
       }
@@ -826,14 +794,9 @@ class VeVodVolumeFactory {
 
   int _listenerCount = 0;
 
-  final Map<int, ValueChanged<double>> _listeners =
-      <int, ValueChanged<double>>{};
+  final Map<int, ValueChanged<double>> _listeners = <int, ValueChanged<double>>{};
 
-  void addListener({
-    required int key,
-    required ValueChanged<double> onData,
-    bool fetchInitialVolume = true,
-  }) {
+  void addListener({required int key, required ValueChanged<double> onData, bool fetchInitialVolume = true}) {
     /// 添加监听器
     if (!_listeners.containsKey(key)) {
       _listenerCount++;
@@ -844,14 +807,11 @@ class VeVodVolumeFactory {
 
     /// 创建监听器
     if (_listenerCount == 1) {
-      VolumeController.instance.addListener(
-        (double volume) {
-          _listeners.forEach((int key, ValueChanged<double> listener) {
-            listener(volume);
-          });
-        },
-        fetchInitialVolume: fetchInitialVolume,
-      );
+      VolumeController.instance.addListener((double volume) {
+        _listeners.forEach((int key, ValueChanged<double> listener) {
+          listener(volume);
+        });
+      }, fetchInitialVolume: fetchInitialVolume);
     } else if (fetchInitialVolume) {
       VolumeController.instance.getVolume().then((double volume) {
         onData.call(volume);

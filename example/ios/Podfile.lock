@@ -1,101 +1,74 @@
 PODS:
   - Flutter (1.0.0)
-  - integration_test (0.0.1):
-    - Flutter
-  - package_info_plus (0.4.5):
-    - Flutter
-  - RangersAppLog/Core (6.16.8):
+  - RangersAppLog/Core (6.16.9):
     - RangersAppLog/Encryptor/VOLC
-  - RangersAppLog/Encryptor/VOLC (6.16.8)
-  - RangersAppLog/Host/CN (6.16.8):
+  - RangersAppLog/Encryptor/VOLC (6.16.9)
+  - RangersAppLog/Host/CN (6.16.9):
     - RangersAppLog/Core
-  - screen_brightness_ios (0.1.0):
-    - Flutter
-  - TTSDKFramework/BMF (1.42.3.4-standard):
+  - TTSDKFramework/BMF (1.49.1.7-standard):
     - TTSDKFramework/Core
-  - TTSDKFramework/Core (1.42.3.4-standard):
-    - RangersAppLog/Core (~> 6.16.2)
-    - RangersAppLog/Host/CN (~> 6.16.2)
-  - TTSDKFramework/HttpDNS (1.42.3.4-standard)
-  - TTSDKFramework/Player (1.42.3.4-standard):
+  - TTSDKFramework/Core (1.49.1.7-standard):
+    - RangersAppLog/Core (~> 6.16.8)
+    - RangersAppLog/Host/CN (~> 6.16.8)
+  - TTSDKFramework/Player (1.49.1.7-standard):
     - TTSDKFramework/Core
-    - TTSDKFramework/HttpDNS
-    - TTSDKFramework/PlayerCore
+    - TTSDKFramework/PlayerCore/Normal
     - TTSDKFramework/Reachability
     - TTSDKFramework/TopSignature
     - TTSDKFramework/VCN
     - TTSDKFramework/VolcLog
-  - TTSDKFramework/Player-SR (1.42.3.4-standard):
+  - TTSDKFramework/Player-SR (1.49.1.7-standard):
     - TTSDKFramework/BMF
     - TTSDKFramework/Player
-  - TTSDKFramework/PlayerCore (1.42.3.4-standard):
+  - TTSDKFramework/PlayerCore/Base (1.49.1.7-standard):
     - TTSDKFramework/Core
+  - TTSDKFramework/PlayerCore/Normal (1.49.1.7-standard):
+    - TTSDKFramework/PlayerCore/Base
     - TTSDKFramework/Tools
-    - TTSDKFramework/TTFFmpeg
+    - TTSDKFramework/TTFFmpeg/Normal
     - TTSDKFramework/VideoProcessor
-  - TTSDKFramework/Reachability (1.42.3.4-standard)
-  - TTSDKFramework/SSL (1.42.3.4-standard)
-  - TTSDKFramework/Tools (1.42.3.4-standard):
+  - TTSDKFramework/Reachability (1.49.1.7-standard)
+  - TTSDKFramework/SSL (1.49.1.7-standard)
+  - TTSDKFramework/Tools (1.49.1.7-standard):
     - TTSDKFramework/SSL
-  - TTSDKFramework/TopSignature (1.42.3.4-standard)
-  - TTSDKFramework/TTFFmpeg (1.42.3.4-standard):
+  - TTSDKFramework/TopSignature (1.49.1.7-standard)
+  - TTSDKFramework/TTFFmpeg/Normal (1.49.1.7-standard):
     - TTSDKFramework/Tools
-  - TTSDKFramework/VCN (1.42.3.4-standard)
-  - TTSDKFramework/VideoProcessor (1.42.3.4-standard)
-  - TTSDKFramework/VolcLog (1.42.3.4-standard):
-    - TTSDKFramework/SSL
+  - TTSDKFramework/VCN (1.49.1.7-standard)
+  - TTSDKFramework/VideoProcessor (1.49.1.7-standard)
+  - TTSDKFramework/VolcLog (1.49.1.7-standard)
   - ve_vod (0.0.1):
     - Flutter
     - ve_vod/standard (= 0.0.1)
   - ve_vod/standard (0.0.1):
     - Flutter
-    - TTSDKFramework/Player-SR (= 1.42.3.4-standard)
-  - ve_vod_controls (0.0.1):
-    - Flutter
-  - wakelock_plus (0.0.1):
-    - Flutter
+    - TTSDKFramework/Player-SR (= 1.49.1.7-standard)
+    - VolcApiEngine (= 1.6.8)
+  - VolcApiEngine (1.6.8)
 
 DEPENDENCIES:
   - Flutter (from `Flutter`)
-  - integration_test (from `.symlinks/plugins/integration_test/ios`)
-  - package_info_plus (from `.symlinks/plugins/package_info_plus/ios`)
-  - screen_brightness_ios (from `.symlinks/plugins/screen_brightness_ios/ios`)
   - ve_vod (from `.symlinks/plugins/ve_vod/ios`)
-  - ve_vod_controls (from `.symlinks/plugins/ve_vod_controls/ios`)
-  - wakelock_plus (from `.symlinks/plugins/wakelock_plus/ios`)
 
 SPEC REPOS:
   https://github.com/volcengine/volcengine-specs.git:
     - RangersAppLog
     - TTSDKFramework
+    - VolcApiEngine
 
 EXTERNAL SOURCES:
   Flutter:
     :path: Flutter
-  integration_test:
-    :path: ".symlinks/plugins/integration_test/ios"
-  package_info_plus:
-    :path: ".symlinks/plugins/package_info_plus/ios"
-  screen_brightness_ios:
-    :path: ".symlinks/plugins/screen_brightness_ios/ios"
   ve_vod:
     :path: ".symlinks/plugins/ve_vod/ios"
-  ve_vod_controls:
-    :path: ".symlinks/plugins/ve_vod_controls/ios"
-  wakelock_plus:
-    :path: ".symlinks/plugins/wakelock_plus/ios"
 
 SPEC CHECKSUMS:
-  Flutter: e0871f40cf51350855a761d2e70bf5af5b9b5de7
-  integration_test: 13825b8a9334a850581300559b8839134b124670
-  package_info_plus: 58f0028419748fad15bf008b270aaa8e54380b1c
-  RangersAppLog: fc413574b0f9ea2371d45952cbf81403a8387cb8
-  screen_brightness_ios: 7437207a2a9bc56553aa10f782afecf830b4c4e2
-  TTSDKFramework: 456de25643cf5b257549be3c8aa6b8ce18d6bdcf
-  ve_vod: 1589015b8f08bae559fc56010f4f25ceba8a12e9
-  ve_vod_controls: e86dcadea4540877e9aaa609919fc3de754da4c3
-  wakelock_plus: 78ec7c5b202cab7761af8e2b2b3d0671be6c4ae1
+  Flutter: cabc95a1d2626b1b06e7179b784ebcf0c0cde467
+  RangersAppLog: d4fa640a806e5fef583b07bea2f610684e81161e
+  TTSDKFramework: 555e822d56f0672a71abce037dc2a5b56caf77a4
+  ve_vod: f1edddc6931624e8a30af82643f91fb02fb610db
+  VolcApiEngine: 04fe972d9bf901086ac55e3cb1c8192eb189a998
 
-PODFILE CHECKSUM: 96174f8cf4674f6f2ade6b6b7a1e7abf78705ab6
+PODFILE CHECKSUM: e47e83f5e5bee9166090efb813a5f83bbef0b205
 
-COCOAPODS: 1.15.2
+COCOAPODS: 1.16.2
