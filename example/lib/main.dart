@@ -1,7 +1,4 @@
-import 'dart:async';
-
 import 'package:flutter/material.dart';
-import 'package:flutter/services.dart';
 import 'package:ve_vod_controls/ve_vod_controls.dart';
 
 void main() {
@@ -16,25 +13,31 @@ class MyApp extends StatefulWidget {
 }
 
 class _MyAppState extends State<MyApp> {
-  String _platformVersion = 'Unknown';
+  String _pluginData = 'Unknown';
   final VeVodControls _veVodControlsPlugin = VeVodControls();
 
   @override
   void initState() {
     super.initState();
+
     initPlatformState();
   }
 
-  // Platform messages are asynchronous, so we initialize in an async method.
   Future<void> initPlatformState() async {
-    String platformVersion;
-    // Platform messages may fail, so we use a try/catch PlatformException.
-    // We also handle the message potentially returning null.
-    try {
-      platformVersion = await _veVodControlsPlugin.getPlatformVersion() ?? 'Unknown platform version';
-    } on PlatformException {
-      platformVersion = 'Failed to get platform version.';
-    }
+    await _veVodControlsPlugin.init(
+      appId: '938699',
+      licenseFilePath: 'assets/license/vod.lic',
+      appName: 'volcengine_ttsdk_test',
+      appVersion: '0.0.1',
+      appChannel: 'TestDemo',
+      isDebug: true,
+    );
+
+    final String pluginVersion = await _veVodControlsPlugin.getPluginVersion() ?? 'Unknown plugin version';
+    final String deviceId = await _veVodControlsPlugin.getDeviceID() ?? 'Unknown device id';
+    final String engineUniqueId = await _veVodControlsPlugin.getEngineUniqueID() ?? 'Unknown engine unique id';
+    final bool isDeviceSupportDrm = await _veVodControlsPlugin.isDeviceSupportDrm() ?? false;
+    final bool isSupportH265HardwareDecode = await _veVodControlsPlugin.isSupportH265HardwareDecode() ?? false;
 
     // If the widget was removed from the tree while the asynchronous platform
     // message was in flight, we want to discard the reply rather than calling
@@ -42,7 +45,12 @@ class _MyAppState extends State<MyApp> {
     if (!mounted) return;
 
     setState(() {
-      _platformVersion = platformVersion;
+      _pluginData =
+          'Plugin Version: $pluginVersion\n\n'
+          'Device ID: $deviceId\n\n'
+          'Engine Unique ID: $engineUniqueId\n\n'
+          'isDeviceSupportDrm: $isDeviceSupportDrm\n\n'
+          'isSupportH265HardwareDecode: $isSupportH265HardwareDecode';
     });
   }
 
@@ -51,7 +59,7 @@ class _MyAppState extends State<MyApp> {
     return MaterialApp(
       home: Scaffold(
         appBar: AppBar(title: const Text('Plugin example app')),
-        body: Center(child: Text('Running on: $_platformVersion\n')),
+        body: Container(alignment: .topCenter, padding: const .symmetric(horizontal: 24), child: Text(_pluginData)),
       ),
     );
   }

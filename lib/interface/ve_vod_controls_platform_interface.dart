@@ -21,30 +21,35 @@ abstract class VeVodControlsPlatform extends PlatformInterface {
     _instance = instance;
   }
 
-  Future<String?> getPlatformVersion() {
-    throw UnimplementedError(_message('platformVersion'));
+  /// {@template ve.vod.controls.setStaticOption}
+  /// 静态配置
+  /// {@endtemplate}
+  Future<void> setStaticOption<T>(int key, T value) {
+    throw UnimplementedError(_message('setStaticOption'));
   }
 
   /// {@template ve.vod.controls.init}
-  /// 初始化VodSDK
-  /// Flutter: https://www.volcengine.com/docs/4/1264702
-  /// Android: https://www.volcengine.com/docs/4/112130
-  /// iOS: https://www.volcengine.com/docs/4/112131
+  /// [初始化VodSDK]
+  ///
+  /// `Flutter` https://www.volcengine.com/docs/4/1264702
+  ///
+  /// `Android` https://www.volcengine.com/docs/4/112130
+  ///
+  /// `iOS` https://www.volcengine.com/docs/4/112131
   ///
   /// [appId] AppID，从控制台 -> 应用管理获取
   ///
-  /// [licenseFilePath] License 文件地址
-  /// 放置在 flutter 目录下 `assets/license/xxx.lic` 路径
+  /// [licenseFilePath] License 文件地址，例如可放置在 flutter 目录下 `assets/license/xxx.lic` 路径
   ///
   /// [appName] App 英文名，从控制台 -> 应用管理获取
   ///
   /// [appVersion] App 版本号
   ///
-  /// [appChannel] 渠道号，业务自定义，默认为[kAppChannel]
+  /// [appChannel] 渠道号，业务自定义，默认为[_kAppChannel]
   ///
   /// [cacheDirPath] 视频缓存路径
   ///
-  /// [maxCacheSize] 视频缓存文件夹大小，默认值为[kMaxCacheSize]
+  /// [maxCacheSize] 视频缓存文件夹大小，默认值为[_kMaxCacheSize]
   ///
   /// [isDebug] 是否开启日志调试，建议线上版本关闭日志，减少性能开销
   /// 默认为false，建议使用[kDebugMode]
@@ -62,14 +67,23 @@ abstract class VeVodControlsPlatform extends PlatformInterface {
     throw UnimplementedError(_message('init'));
   }
 
+  /// {@template ve.vod.controls.getPluginVersion}
+  /// 获取插件版本
+  /// {@endtemplate}
+  Future<String?> getPluginVersion() {
+    throw UnimplementedError(_message('getPluginVersion'));
+  }
+
   /// {@template ve.vod.controls.setUserUniqueID}
-  /// 设置自定义UniqueID
-  /// 用于实现单点追查功能，即进行用户级和播放会话级的全链路问题定位和追踪
+  /// `设置自定义UniqueID` 用于实现单点追查功能，即进行用户级和播放会话级的全链路问题定位和追踪
   ///
-  /// 如何使用自定义ID
-  /// Flutter: https://www.volcengine.com/docs/4/1264702#%E8%AE%BE%E7%BD%AE%E8%87%AA%E5%AE%9A%E4%B9%89-id
-  /// Android: https://www.volcengine.com/docs/4/161480
-  /// iOS: https://www.volcengine.com/docs/4/171486
+  /// `如何使用自定义ID`
+  ///
+  /// `Flutter` https://www.volcengine.com/docs/4/1264702#%E8%AE%BE%E7%BD%AE%E8%87%AA%E5%AE%9A%E4%B9%89-id
+  ///
+  /// `Android` https://www.volcengine.com/docs/4/161480
+  ///
+  /// `iOS` https://www.volcengine.com/docs/4/171486
   /// {@endtemplate}
   Future<void> setUserUniqueID(String userId) {
     throw UnimplementedError(_message('setUserUniqueID'));
@@ -111,10 +125,21 @@ abstract class VeVodControlsPlatform extends PlatformInterface {
   }
 
   /// {@template ve.vod.controls.isSupportH265HardwareDecode}
-  /// 获取当前设备是支持H.265硬件解码
+  /// 获取当前设备是否支持H.265硬件解码
   /// {@endtemplate}
   Future<bool?> isSupportH265HardwareDecode() {
     throw UnimplementedError(_message('isSupportH265HardwareDecode'));
+  }
+
+  /// {@template ve.vod.controls.initStartupAutoSelectStrategy}
+  /// 初始化起播选档策略模块
+  ///
+  /// `自研协议视频的起播选档` https://www.volcengine.com/docs/4/1849942?lang=zh
+  ///
+  /// `标准协议视频的起播选档` https://www.volcengine.com/docs/4/1928326?lang=zh
+  /// {@endtemplate}
+  Future<void> initStartupAutoSelectStrategy() {
+    throw UnimplementedError(_message('initStartupAutoSelectStrategy'));
   }
 
   String _message(String method) => '$method() has not been implemented.';

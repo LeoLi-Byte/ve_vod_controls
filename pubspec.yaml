@@ -20,7 +20,7 @@ dependencies:
   plugin_platform_interface: ^2.1.8
   provider: ^6.1.5+1
   screen_brightness: ^2.1.7
-  ve_vod: ^1.49.10
+  ve_vod: ^1.49.11
   volume_controller: ^3.4.2
   wakelock_plus: ^1.4.0
 

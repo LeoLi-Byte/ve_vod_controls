@@ -25,5 +25,9 @@ dev_dependencies:
 flutter:
   uses-material-design: true
 
+  assets:
+    - assets/license/
+
 ve_vod:
-  sub_spec: standard
+#  sub_spec: standard
+  sub_spec: premium
