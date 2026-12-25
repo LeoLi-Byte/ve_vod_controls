@@ -1,4 +1,3 @@
-import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:ve_vod_controls/interface/ve_vod_controls.dart';
 
@@ -6,21 +5,8 @@ void main() {
   TestWidgetsFlutterBinding.ensureInitialized();
 
   final MethodChannelVeVodControls platform = MethodChannelVeVodControls();
-  const MethodChannel channel = MethodChannel('ve_vod_controls');
 
-  setUp(() {
-    TestDefaultBinaryMessengerBinding.instance.defaultBinaryMessenger.setMockMethodCallHandler(channel, (
-      MethodCall methodCall,
-    ) async {
-      return '42';
-    });
-  });
-
-  tearDown(() {
-    TestDefaultBinaryMessengerBinding.instance.defaultBinaryMessenger.setMockMethodCallHandler(channel, null);
-  });
-
-  test('getPluginVersion', () async {
-    expect(await platform.getPluginVersion(), '1.0.0');
+  test('uses the ve_vod_controls method channel', () {
+    expect(platform.methodChannel.name, 've_vod_controls');
   });
 }

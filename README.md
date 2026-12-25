@@ -1,7 +1,7 @@
 # ve_vod_controls
 
 [![pub package](https://img.shields.io/pub/v/ve_vod_controls)](https://pub.dev/packages/ve_vod_controls)
-[![GitHub license](https://img.shields.io/github/license/LiWenHui96/ve_vod_controls?label=协议&style=flat-square)](https://github.com/LiWenHui96/ve_vod_controls/blob/master/LICENSE)
+[![GitHub license](https://img.shields.io/github/license/LeoLi-Byte/ve_vod_controls?label=协议&style=flat-square)](https://github.com/LeoLi-Byte/ve_vod_controls/blob/master/LICENSE)
 
 基于 [ve_vod](https://pub.dev/packages/ve_vod) 封装的视频播放器，携带控制器。
 

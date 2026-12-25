@@ -6,7 +6,7 @@ import PackageDescription
 let package = Package(
     name: "ve_vod_controls",
     platforms: [
-        .iOS("11.0")
+        .iOS("15.0")
     ],
     products: [
         .library(name: "ve-vod-controls", targets: ["ve_vod_controls"])

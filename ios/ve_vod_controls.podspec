@@ -4,18 +4,18 @@
 #
 Pod::Spec.new do |s|
   s.name             = 've_vod_controls'
-  s.version          = '0.0.1'
+  s.version          = '1.1.6'
   s.summary          = 'A video player encapsulated based on ve_vod plug-in, with controller and basic operations.'
   s.description      = <<-DESC
 A video player encapsulated based on ve_vod plug-in, with controller and basic operations.
                        DESC
-  s.homepage         = 'https://github.com/LiWenHui96'
+  s.homepage         = 'https://github.com/LeoLi-Byte'
   s.license          = { :file => '../LICENSE' }
-  s.author           = { 'LiWeNHuI96' => 'sdgrlwh@163.com' }
+  s.author           = { 'LeoLi-Byte' => 'sdgrlwh@163.com' }
   s.source           = { :path => '.' }
   s.source_files = 've_vod_controls/Sources/ve_vod_controls/**/*'
   s.dependency 'Flutter'
-  s.platform = :ios, '11.0'
+  s.platform = :ios, '15.0'
 
   # Flutter.framework does not contain a i386 slice.
   s.pod_target_xcconfig = { 'DEFINES_MODULE' => 'YES', 'EXCLUDED_ARCHS[sdk=iphonesimulator*]' => 'i386' }

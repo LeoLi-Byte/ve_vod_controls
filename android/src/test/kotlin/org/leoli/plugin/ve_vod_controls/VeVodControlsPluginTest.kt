@@ -1,4 +1,4 @@
-package io.ve.vod.controls
+package org.leoli.plugin.ve_vod_controls
 
 import io.flutter.plugin.common.MethodCall
 import io.flutter.plugin.common.MethodChannel

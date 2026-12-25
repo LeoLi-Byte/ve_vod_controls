@@ -6,7 +6,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 `ve_vod_controls` is a Flutter plugin that wraps Volcengine's `ve_vod` player with custom playback controls. The SDK facade and almost all player/UI behavior are implemented in Dart; the Android and iOS plugin classes are still Flutter template stubs. Public API documentation and user-facing playback messages are in Chinese.
 
-The package requires Dart `^3.10.0` and Flutter `>=3.38.0`.
+The package requires Dart `^3.11.0` and Flutter `>=3.41.0`. The Android plugin namespace and published package are `org.leoli.plugin.ve_vod_controls`; the example application uses `org.leoli.plugin.ve_vod_controls.example` on Android.
 
 ## Development commands
 
@@ -23,7 +23,7 @@ Run one test file or one named test:
 
 ```bash
 flutter test test/ve_vod_controls_test.dart
-flutter test --plain-name 'getPluginVersion' test/ve_vod_controls_method_channel_test.dart
+flutter test --plain-name 'uses the ve_vod_controls method channel' test/ve_vod_controls_method_channel_test.dart
 ```
 
 Analyze or run the example separately:
@@ -66,10 +66,10 @@ The root analysis configuration enables strict casts/inference and a 120-column 
 ## Platform and example constraints
 
 - Initialize the Volcengine SDK with a valid app ID and license asset before playback. The README documents the standard versus premium `ve_vod` subspec selection; the example currently selects `premium`.
-- iOS consuming applications must add the Volcengine CocoaPods spec source as described in `README.md`. Android Maven repositories, SDK dependencies, permissions, Java 8 support, and consumer ProGuard rules are handled by this plugin and `ve_vod`; `WRITE_EXTERNAL_STORAGE` is intentionally not added.
+- iOS consumes the plugin through CocoaPods for `ve_vod` compatibility. The example Podfile includes the Volcengine spec source and forces all Pod targets to iOS 15.0 in `post_install`; the plugin's CocoaPods and Swift Package manifests also target iOS 15. iOS consuming applications must add the Volcengine CocoaPods spec source as described in `README.md`. Android Maven repositories, SDK dependencies, permissions, Java 17 compatibility, and consumer ProGuard rules are handled by this plugin and `ve_vod`; the plugin itself does not add `WRITE_EXTERNAL_STORAGE`, although the example app declares it.
 - For system-volume control, the README documents a manual normalization patch to `ve_vod`'s `TTVideoEngineBridge.java`. Check that integration note before changing volume behavior.
 - `example/lib/main.dart` currently demonstrates SDK initialization and device information, not actual video playback. Native playback changes require a real device and valid license configuration.
 
 ## Test baseline
 
-The checked-in Dart tests are minimal platform-interface scaffolding; there are no player or control-widget tests. `ve_vod_controls_method_channel_test.dart` mocks the `ve_vod_controls` method channel even though `getPluginVersion()` now calls `FlutterTTSDKManager`, so its expected `'1.0.0'` result fails against the actual `ve_vod` implementation. As of this writing, `flutter test` has that one failure while `flutter analyze` passes. Do not treat the test as coverage of the current SDK delegation path.
+The checked-in Dart tests are minimal platform-interface scaffolding; there are no player or control-widget tests. They verify the default platform implementation and the legacy method-channel name without invoking `FlutterTTSDKManager`. `flutter analyze`, `cd example && flutter analyze`, and `flutter test` pass after the Flutter 3.41 / `ve_vod 1.52.31` migration; these tests do not cover SDK initialization or playback behavior.

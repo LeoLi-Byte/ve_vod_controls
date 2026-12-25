@@ -3,13 +3,13 @@ description: "Demonstrates how to use the ve_vod_controls plugin."
 
 publish_to: 'none' # Remove this line if you wish to publish to pub.dev
 
-version: 0.0.1+1
+version: 1.1.6+14
 
 environment:
-  sdk: ^3.10.0
+  sdk: ^3.11.5
 
 dependencies:
-  cupertino_icons: ^1.0.8
+  cupertino_icons: ^1.0.9
   flutter:
     sdk: flutter
   ve_vod_controls:

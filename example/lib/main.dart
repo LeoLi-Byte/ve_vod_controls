@@ -59,7 +59,11 @@ class _MyAppState extends State<MyApp> {
     return MaterialApp(
       home: Scaffold(
         appBar: AppBar(title: const Text('Plugin example app')),
-        body: Container(alignment: .topCenter, padding: const .symmetric(horizontal: 24), child: Text(_pluginData)),
+        body: Container(
+          alignment: Alignment.topCenter,
+          padding: const EdgeInsets.symmetric(horizontal: 24),
+          child: Text(_pluginData),
+        ),
       ),
     );
   }
